@@ -1,0 +1,16 @@
+CREATE TABLE IF NOT EXISTS CUSTOMERS (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(255),
+    surname VARCHAR(255),
+    age INT,
+    phone_number VARCHAR(20)
+    );
+
+CREATE TABLE IF NOT EXISTS ORDERS (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    date DATE,
+    customer_id BIGINT NOT NULL,
+    product_name VARCHAR(255),
+    amount INT,
+    FOREIGN KEY (customer_id) REFERENCES CUSTOMERS(id)
+    );
